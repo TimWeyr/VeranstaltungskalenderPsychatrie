@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event-Tabelle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 25%, #e1f5fe 50%, #f1f8e9 75%, #fff3e0 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Glasiger Header */
+        .page-header {
+            position: relative;
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            background: rgba(255, 255, 255, 0.85);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.1);
+            padding: 25px 40px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #5e35b1;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #616161;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 20px 40px 20px;
+        }
+
+        .content-wrapper {
+            backdrop-filter: blur(15px) saturate(120%);
+            -webkit-backdrop-filter: blur(15px) saturate(120%);
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        h1 {
+            color: #424242;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 800px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            backdrop-filter: blur(10px) saturate(120%);
+            -webkit-backdrop-filter: blur(10px) saturate(120%);
+            background: rgba(156, 39, 176, 0.6);
+            color: #424242;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            cursor: pointer;
+            user-select: none;
+            padding-right: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        th:hover {
+            background: rgba(156, 39, 176, 0.4);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th.sortable::after {
+            content: ' ⇅';
+            position: absolute;
+            right: 8px;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        th.sort-asc::after {
+            content: ' ↑';
+            opacity: 1;
+        }
+
+        th.sort-desc::after {
+            content: ' ↓';
+            opacity: 1;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(250, 250, 250, 0.8);
+        }
+
+        tr:nth-child(odd) {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        tr:hover {
+            background: rgba(243, 229, 245, 0.6);
+            transition: all 0.2s ease;
+        }
+
+        td {
+            word-wrap: break-word;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: #424242;
+        }
+
+        /* Spaltenbreiten */
+        td:nth-child(1),
+        th:nth-child(1) {
+            /* Stichwort */
+            width: 5%;
+            min-width: 60px;
+            max-width: 80px;
+        }
+
+        td:nth-child(2),
+        th:nth-child(2) {
+            /* Datum */
+            width: 8%;
+            min-width: 100px;
+            font-size: 0.9em;
+        }
+
+        td:nth-child(3),
+        th:nth-child(3) {
+            /* Zeit */
+            width: 6%;
+            min-width: 80px;
+            font-size: 0.9em;
+        }
+
+        td:nth-child(4),
+        th:nth-child(4) {
+            /* URL */
+            width: 12%;
+            min-width: 150px;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        td:nth-child(5),
+        th:nth-child(5) {
+            /* Titel */
+            width: 35%;
+            min-width: 300px;
+        }
+
+        td:nth-child(6),
+        th:nth-child(6) {
+            /* Zeitzone */
+            width: 8%;
+            min-width: 80px;
+            max-width: 120px;
+        }
+
+        td:nth-child(7),
+        th:nth-child(7) {
+            /* Sprache */
+            width: 4%;
+            min-width: 50px;
+            max-width: 70px;
+            text-align: center;
+        }
+
+        td:nth-child(8),
+        th:nth-child(8) {
+            /* Quelle */
+            width: 10%;
+            min-width: 100px;
+            max-width: 150px;
+        }
+
+        td:nth-child(9),
+        th:nth-child(9) {
+            /* Dauer */
+            width: 6%;
+            min-width: 80px;
+            max-width: 120px;
+            text-align: center;
+        }
+
+        .url {
+            color: #1976d2;
+        }
+
+        .url a {
+            color: #1976d2;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .url a:hover {
+            color: #0d47a1;
+            text-decoration: underline;
+        }
+
+        .titel {
+            font-weight: 500;
+        }
+
+        .filter-container {
+            margin-bottom: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px) saturate(120%);
+            -webkit-backdrop-filter: blur(10px) saturate(120%);
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .filter-container label {
+            display: inline-block;
+            margin-right: 5px;
+            font-weight: 600;
+            color: #424242;
+            vertical-align: middle;
+        }
+
+        .filter-container input[type="date"],
+        .filter-container input[type="text"],
+        .filter-container select {
+            padding: 10px 14px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            font-size: 14px;
+            width: 180px;
+        }
+        
+        .filter-container input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            cursor: pointer;
+            accent-color: rgba(156, 39, 176, 0.7);
+            vertical-align: middle;
+            background: rgba(255, 255, 255, 0.9);
+            color: #424242;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .filter-container input[type="date"]:focus,
+        .filter-container input[type="text"]:focus,
+        .filter-container select:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 1);
+            border-color: rgba(156, 39, 176, 0.5);
+            box-shadow: 0 0 0 3px rgba(156, 39, 176, 0.1);
+        }
+
+        .filter-container button {
+            padding: 10px 20px;
+            margin-left: 10px;
+            background: rgba(156, 39, 176, 0.7);
+            color: white;
+            border: 1px solid rgba(156, 39, 176, 0.3);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-container button:hover {
+            background: rgba(156, 39, 176, 0.85);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(156, 39, 176, 0.3);
+        }
+
+        .filter-container button:active {
+            transform: translateY(0);
+        }
+
+        .filter-container .clear-filter {
+            background: rgba(120, 120, 120, 0.6);
+            border-color: rgba(120, 120, 120, 0.3);
+        }
+
+        .filter-container .clear-filter:hover {
+            background: rgba(120, 120, 120, 0.75);
+            box-shadow: 0 4px 12px rgba(120, 120, 120, 0.3);
+        }
+
+        tr.hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="page-header">
+        <h1 class="page-title">Event-Veranstaltungen</h1>
+        <p class="page-subtitle">Entdecken Sie spannende Events und Webinare</p>
+    </header>
+
+    <div class="container">
+        <div class="content-wrapper">
+            <div class="filter-container">
+                <div style="margin-bottom: 10px;">
+                    <label for="dateFrom">Zeitraum von:</label>
+                    <input type="date" id="dateFrom">
+                    <label for="dateTo" style="margin-left: 20px; display: inline-block;">bis:</label>
+                    <input type="date" id="dateTo" style="margin-left: 10px;">
+                </div>
+                <div>
+                    <label for="stichwortFilter">Stichwort:</label>
+                    <select id="stichwortFilter">
+                        <option value="">Alle</option>
+                    </select>
+                    <label for="spracheFilter" style="margin-left: 20px; display: inline-block;">Sprache:</label>
+                    <select id="spracheFilter" style="margin-left: 10px;">
+                        <option value="">Alle</option>
+                        <option value="DE">DE</option>
+                        <option value="EN">EN</option>
+                    </select>
+                    <label for="quelleFilter" style="margin-left: 20px; display: inline-block;">Quelle:</label>
+                    <select id="quelleFilter" style="margin-left: 10px;">
+                        <option value="">Alle</option>
+                    </select>
+                    <label for="dauerFilter" style="margin-left: 20px; display: inline-block;">Dauer:</label>
+                    <input type="text" id="dauerFilter" placeholder="z.B. 1h 30min" style="margin-left: 10px; width: 120px;">
+                    <button onclick="applyFilters()" style="margin-left: 20px;">Filtern</button>
+                    <button class="clear-filter" onclick="clearFilter()">Filter zurücksetzen</button>
+                </div>
+                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(0, 0, 0, 0.1);">
+                    <label for="loadPermanent" style="display: inline-flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" id="loadPermanent" checked>
+                        <span style="margin-left: 5px;">Permanente Videos laden (YouTube + Lecture2Go)</span>
+                    </label>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table id="eventsTable">
+                    <thead>
+                        <tr>
+                            <th class="sortable" onclick="sortTable(0)">Stichwort</th>
+                            <th class="sortable" onclick="sortTable(1)">Datum</th>
+                            <th class="sortable" onclick="sortTable(2)">Zeit</th>
+                            <th class="sortable" onclick="sortTable(3)">URL</th>
+                            <th class="sortable" onclick="sortTable(4)">Titel</th>
+                            <th class="sortable" onclick="sortTable(5)">Zeitzone</th>
+                            <th class="sortable" onclick="sortTable(6)">Sprache</th>
+                            <th class="sortable" onclick="sortTable(7)">Quelle</th>
+                            <th class="sortable" onclick="sortTable(8)">Dauer</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eventsTableBody">
+                        <!-- Tabellenzeilen werden dynamisch aus JSON geladen -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <script src="events_table_script.js"></script>
+    </body>
+
+</html>

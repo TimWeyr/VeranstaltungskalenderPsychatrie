@@ -1,0 +1,35 @@
+[
+  {
+    "stichwort": "Psych",
+    "datum": "2025-10-09",
+    "zeit": "18:15:00",
+    "url": "https://www.uke.de/psychodynamische_Vorlesung",
+    "titel": "Psychodynamische Störungsmodelle und Interventionen bei Traumafolgestörungen (Teil I)",
+    "zeitzone": "UTC+1",
+    "sprache": "DE",
+    "quelle": "UKE / Institut für Psychotherapie",
+    "dauer": "01:30:00"
+  },
+  {
+    "stichwort": "Psych",
+    "datum": "2025-10-16",
+    "zeit": "18:15:00",
+    "url": "https://www.uke.de/psychodynamische_Vorlesung",
+    "titel": "Psychodynamische Störungsmodelle und Interventionen bei Traumafolgestörungen (Teil II)",
+    "zeitzone": "UTC+1",
+    "sprache": "DE",
+    "quelle": "UKE / Institut für Psychotherapie",
+    "dauer": "01:30:00"
+  },
+  {
+    "stichwort": "Psych",
+    "datum": "2025-10-23",
+    "zeit": "18:15:00",
+    "url": "https://www.uke.de/psychodynamische_Vorlesung",
+    "titel": "Psychodynamische Störungsmodelle und Interventionen bei Angststörungen",
+    "zeitzone": "UTC+1",
+    "sprache": "DE",
+    "quelle": "UKE / Institut für Psychotherapie",
+    "dauer": "01:30:00"
+  }
+]

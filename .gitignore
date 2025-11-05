@@ -1,0 +1,28 @@
+# Ordner ausschließen
+archiv/
+pScripte/
+scrape/
+
+# Temporäre Dateien
+*.pyc
+__pycache__/
+*.swp
+*.swo
+*~
+
+# IDE Dateien
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS Dateien
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs und temporäre Dateien
+*.log
+*.tmp
+*.temp
+

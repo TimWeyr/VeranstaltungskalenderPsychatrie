@@ -1,0 +1,57 @@
+[
+  {
+    "stichwort": "Suizidalität",
+    "datum": "2026-02-05",
+    "zeit": "18:15:00",
+    "url": "https://www.uke.de/psychodynamische_Vorlesung",
+    "titel": "Psychodynamische Störungsmodelle und Interventionen bei Suizidalität",
+    "zeitzone": "UTC+1",
+    "sprache": "DE",
+    "quelle": "UKE / Institut für Psychotherapie",
+    "dauer": "01:30:00"
+  },
+  {
+    "stichwort": "Inhibitorische Kontrolle",
+    "datum": "2026-02-12",
+    "zeit": "18:00:00",
+    "url": "https://www.medicalschool-hamburg.de/ringvorlesung/",
+    "titel": "Exploiting individual differences in cue-reward learning to identify the neural mechanisms underlying inhibitory control",
+    "zeitzone": "",
+    "sprache": "EN",
+    "quelle": "MSH Ringvorlesung",
+    "dauer": "01:30:00"
+  },
+  {
+    "stichwort": "Depression",
+    "datum": "2026-02-12",
+    "zeit": "18:15:00",
+    "url": "https://www.uke.de/psychodynamische_Vorlesung",
+    "titel": "Psychodynamische Störungsmodelle und Interventionen bei Depressionen (Teil III)",
+    "zeitzone": "UTC+1",
+    "sprache": "DE",
+    "quelle": "UKE / Institut für Psychotherapie",
+    "dauer": "01:30:00"
+  },
+  {
+    "stichwort": "Depression",
+    "datum": "2026-02-19",
+    "zeit": "18:15:00",
+    "url": "https://www.uke.de/psychodynamische_Vorlesung",
+    "titel": "Psychodynamische Störungsmodelle und Interventionen bei Depressionen (Teil IV)",
+    "zeitzone": "UTC+1",
+    "sprache": "DE",
+    "quelle": "UKE / Institut für Psychotherapie",
+    "dauer": "01:30:00"
+  },
+  {
+    "stichwort": "ADHS",
+    "datum": "2026-02-26",
+    "zeit": "18:15:00",
+    "url": "https://www.uke.de/psychodynamische_Vorlesung",
+    "titel": "Psychodynamische Störungsmodelle und Interventionen bei Aufmerksamkeitsdefizit-/Hyperaktivitätsstörung (ADHS)",
+    "zeitzone": "UTC+1",
+    "sprache": "DE",
+    "quelle": "UKE / Institut für Psychotherapie",
+    "dauer": "01:30:00"
+  }
+]
