@@ -26,3 +26,11 @@ desktop.ini
 *.tmp
 *.temp
 
+# Archiv-Dateien
+*.rar
+*.zip
+*.7z
+*.tar
+*.gz
+data/data.rar
+
